@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
-    <title>밥 한끼의 주말</title>
+    <title>밥 한 끼의 주말</title>
     <style>
       * { box-sizing: border-box; }
       :root {
@@ -171,7 +171,7 @@
         <path d="M16 32h14" stroke="#5b6b7a" stroke-width="2.2" stroke-linecap="round"/>
       </svg>
 
-      <h1>밥 한끼의 주말</h1>
+      <h1>밥 한 끼의 주말</h1>
       <p class="lead">
         무료만남 앱<br />
         주말, <strong>같이 밥 먹어요.</strong>
@@ -245,7 +245,7 @@
     </main>
 
     <script>
-      // 구글 시트 접수 주소(Apps Script 웹 앱 URL). 신청이 밥한끼 전용 시트로 전송됩니다.
+      // 구글 시트 접수 주소(Apps Script 웹 앱 URL). 신청이 밥 한 끼 전용 시트로 전송됩니다.
       var SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbyxONCKihBQzcmjEoE82jOJmm2s4VN76U2w3kTT7NAh-Qyn6MVH4Ng5i3eo5MR6JM9Zfw/exec";
 
       var MENUS = ["삼겹살", "김치찌개", "된장찌개", "냉면", "초밥", "파스타", "떡볶이", "치킨", "국밥", "칼국수"];
@@ -331,7 +331,7 @@
         if (!data.meet) return fail("희망 약속 장소와 시간을 적어주세요.", document.getElementById("meet"));
 
         lastSummary = [
-          "[밥 한끼의 주말 신청]",
+          "[밥 한 끼의 주말 신청]",
           "활동 아이디: " + data.foodId,
           "이름: " + data.name,
           "나이: " + data.age,
