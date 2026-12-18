@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>밥 한끼의 주말</title>
+    <style>
+      * { box-sizing: border-box; }
+      :root {
+        --bg: #eceee6;
+        --card: #fdfdf9;
+        --ink: #22303c;
+        --slate: #5b6b7a;
+        --muted: #7a8794;
+        --line: #e3e2d8;
+        --accent: #b4552d;
+        --accent-soft: #f7e9e0;
+        --field: #ffffff;
+      }
+      html, body { margin: 0; }
+      body {
+        min-height: 100svh;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Serif KR", "Apple SD Gothic Neo", Georgia, serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 28px 18px calc(28px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      .card {
+        width: 100%;
+        max-width: 430px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        box-shadow: 0 18px 45px rgba(60, 70, 60, 0.10);
+        padding: 52px 38px 38px;
+      }
+      .bowl { display: block; margin-bottom: 22px; }
+      h1 {
+        margin: 0 0 18px;
+        font-size: 31px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .lead {
+        margin: 0;
+        font-size: 17px;
+        line-height: 1.75;
+        color: var(--slate);
+      }
+      .lead strong { color: var(--accent); font-weight: 700; }
+      hr {
+        border: 0;
+        border-top: 1px solid var(--line);
+        margin: 30px 0 26px;
+      }
+      dl { margin: 0; display: grid; gap: 17px; }
+      .row { display: flex; gap: 8px; font-size: 15px; line-height: 1.55; }
+      dt { color: var(--muted); white-space: nowrap; }
+      dt::after { content: ":"; }
+      dd { margin: 0; }
+      dd .hint { color: var(--accent); }
+      .cta {
+        margin-top: 42px;
+        width: 100%;
+        min-height: 52px;
+        border: 0;
+        border-radius: 10px;
+        background: var(--slate);
+        color: #fff;
+        font: inherit;
+        font-size: 15.5px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .cta:active { background: #4c5b68; }
+
+      .form-wrap { display: none; margin-top: 34px; }
+      .form-wrap.open { display: block; }
+      .form-wrap h2 { margin: 0 0 6px; font-size: 20px; }
+      .form-wrap .sub { margin: 0 0 22px; font-size: 13.5px; line-height: 1.65; color: var(--muted); }
+      label { display: block; margin-bottom: 16px; font-size: 14px; }
+      label span { display: block; margin-bottom: 7px; color: var(--slate); font-weight: 700; }
+      label .note { display: inline; margin: 0; font-weight: 400; color: var(--muted); font-size: 12.5px; }
+      input, select {
+        width: 100%;
+        min-height: 48px;
+        padding: 11px 13px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--field);
+        color: var(--ink);
+        font: inherit;
+        font-size: 16px;
+      }
+      input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: -6px 0 18px; }
+      .chip {
+        min-height: 38px;
+        padding: 7px 14px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: #fff;
+        color: var(--slate);
+        font: inherit;
+        font-size: 13.5px;
+        cursor: pointer;
+      }
+      .chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 700; }
+      .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .submit {
+        width: 100%;
+        min-height: 52px;
+        margin-top: 6px;
+        border: 0;
+        border-radius: 10px;
+        background: var(--accent);
+        color: #fff;
+        font: inherit;
+        font-size: 15.5px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .error { display: none; margin: 14px 0 0; font-size: 13.5px; color: #b3261e; }
+      .error.show { display: block; }
+
+      .done { display: none; margin-top: 26px; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: #fbf8f1; }
+      .done.show { display: block; }
+      .done h3 { margin: 0 0 10px; font-size: 16px; }
+      .done p { margin: 0 0 14px; font-size: 13.5px; line-height: 1.7; color: var(--slate); }
+      .done pre {
+        margin: 0 0 14px;
+        padding: 14px;
+        border-radius: 10px;
+        background: #fff;
+        border: 1px solid var(--line);
+        font: inherit;
+        font-size: 13.5px;
+        line-height: 1.8;
+        white-space: pre-wrap;
+        word-break: break-all;
+      }
+      .copy {
+        width: 100%;
+        min-height: 46px;
+        border: 1px solid var(--slate);
+        border-radius: 10px;
+        background: transparent;
+        color: var(--slate);
+        font: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      @media (max-width: 420px) {
+        body { align-items: flex-start; padding: 16px 12px calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+        .card { padding: 40px 26px 30px; }
+        h1 { font-size: 28px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <svg class="bowl" width="46" height="34" viewBox="0 0 46 34" fill="none" aria-hidden="true">
+        <path d="M14 6c0-3 3-3 3-6M24 6c0-3 3-3 3-6" stroke="#b4552d" stroke-width="2" stroke-linecap="round"/>
+        <path d="M3 12h40c0 10-8 17-20 17S3 22 3 12Z" stroke="#5b6b7a" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M16 32h14" stroke="#5b6b7a" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+
+      <h1>밥 한끼의 주말</h1>
+      <p class="lead">
+        무료만남 앱<br />
+        주말, <strong>같이 밥 먹어요.</strong>
+      </p>
+
+      <hr />
+
+      <dl>
+        <div class="row"><dt>공개</dt><dd>활동 아이디만 공개 <span class="hint">(음식 메뉴 이름으로)</span></dd></div>
+        <div class="row"><dt>비공개</dt><dd>이름, 나이</dd></div>
+        <div class="row"><dt>약속 방식</dt><dd>예) 서울역 4번 출구, 토요일 1시</dd></div>
+        <div class="row"><dt>준비물</dt><dd>자신의 밥값</dd></div>
+      </dl>
+
+      <button class="cta" id="openForm" type="button" aria-expanded="false">참여 신청하기</button>
+
+      <section class="form-wrap" id="formWrap" aria-label="참여 신청">
+        <hr />
+        <h2>참여 신청</h2>
+        <p class="sub">활동 아이디는 먹고 싶은 음식 메뉴 이름으로 지어주세요.<br />이름·나이·휴대폰 번호는 공개되지 않습니다.</p>
+
+        <form id="applyForm" novalidate>
+          <label>
+            <span>활동 아이디 <span class="note">음식 메뉴 이름으로</span></span>
+            <input id="foodId" name="foodId" type="text" placeholder="예) 김치찌개" autocomplete="off" maxlength="20" />
+          </label>
+          <div class="chips" id="chips" aria-label="메뉴 아이디 예시"></div>
+
+          <div class="two">
+            <label>
+              <span>이름 <span class="note">비공개</span></span>
+              <input id="name" name="name" type="text" placeholder="이름" autocomplete="name" maxlength="20" />
+            </label>
+            <label>
+              <span>나이 <span class="note">비공개</span></span>
+              <input id="age" name="age" type="number" inputmode="numeric" placeholder="예) 32" min="19" max="99" />
+            </label>
+          </div>
+
+          <div class="two">
+            <label>
+              <span>성별</span>
+              <select id="gender" name="gender">
+                <option value="">선택</option>
+                <option value="여성">여성</option>
+                <option value="남성">남성</option>
+              </select>
+            </label>
+            <label>
+              <span>휴대폰 번호 <span class="note">비공개</span></span>
+              <input id="phone" name="phone" type="tel" placeholder="010-0000-0000" autocomplete="tel" maxlength="13" />
+            </label>
+          </div>
+
+          <label>
+            <span>희망 약속 <span class="note">장소와 시간</span></span>
+            <input id="meet" name="meet" type="text" placeholder="예) 서울역 4번 출구, 토요일 1시" maxlength="60" />
+          </label>
+
+          <button class="submit" type="submit">신청하기</button>
+          <p class="error" id="error" role="alert"></p>
+        </form>
+
+        <div class="done" id="done" aria-live="polite">
+          <h3 id="doneTitle">신청 내용이 준비됐어요</h3>
+          <p id="doneText"></p>
+          <pre id="summary"></pre>
+          <button class="copy" id="copyBtn" type="button">신청 내용 복사하기</button>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      // 구글 시트 접수 주소(Apps Script 웹 앱 URL). 신청이 밥한끼 전용 시트로 전송됩니다.
+      var SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbyxONCKihBQzcmjEoE82jOJmm2s4VN76U2w3kTT7NAh-Qyn6MVH4Ng5i3eo5MR6JM9Zfw/exec";
+
+      var MENUS = ["삼겹살", "김치찌개", "된장찌개", "냉면", "초밥", "파스타", "떡볶이", "치킨", "국밥", "칼국수"];
+
+      var openBtn = document.getElementById("openForm");
+      var formWrap = document.getElementById("formWrap");
+      var foodId = document.getElementById("foodId");
+      var chips = document.getElementById("chips");
+
+      MENUS.forEach(function (menu) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip";
+        b.textContent = menu;
+        b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          foodId.value = menu;
+          syncChips();
+          foodId.focus();
+        });
+        chips.appendChild(b);
+      });
+
+      function syncChips() {
+        var v = foodId.value.trim();
+        Array.prototype.forEach.call(chips.children, function (c) {
+          c.setAttribute("aria-pressed", c.textContent === v ? "true" : "false");
+        });
+      }
+      foodId.addEventListener("input", syncChips);
+
+      openBtn.addEventListener("click", function () {
+        var open = formWrap.classList.toggle("open");
+        openBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        openBtn.textContent = open ? "신청 접기" : "참여 신청하기";
+        if (open) {
+          formWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+          foodId.focus({ preventScroll: true });
+        }
+      });
+
+      var phone = document.getElementById("phone");
+      phone.addEventListener("input", function () {
+        var d = phone.value.replace(/\D/g, "").slice(0, 11);
+        if (d.length > 7) phone.value = d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
+        else if (d.length > 3) phone.value = d.slice(0, 3) + "-" + d.slice(3);
+        else phone.value = d;
+      });
+
+      var form = document.getElementById("applyForm");
+      var error = document.getElementById("error");
+      var done = document.getElementById("done");
+      var summary = document.getElementById("summary");
+      var doneTitle = document.getElementById("doneTitle");
+      var doneText = document.getElementById("doneText");
+      var copyBtn = document.getElementById("copyBtn");
+      var lastSummary = "";
+
+      function fail(msg, el) {
+        error.textContent = msg;
+        error.classList.add("show");
+        if (el) el.focus();
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        error.classList.remove("show");
+
+        var data = {
+          foodId: foodId.value.trim(),
+          name: document.getElementById("name").value.trim(),
+          age: document.getElementById("age").value.trim(),
+          gender: document.getElementById("gender").value,
+          phone: phone.value.trim(),
+          meet: document.getElementById("meet").value.trim()
+        };
+
+        if (!data.foodId) return fail("활동 아이디를 음식 메뉴 이름으로 적어주세요.", foodId);
+        if (!data.name) return fail("이름을 적어주세요. 공개되지 않습니다.", document.getElementById("name"));
+        if (!data.age || +data.age < 19 || +data.age > 99) return fail("나이를 적어주세요. 공개되지 않습니다.", document.getElementById("age"));
+        if (!data.gender) return fail("성별을 선택해주세요.", document.getElementById("gender"));
+        if (data.phone.replace(/\D/g, "").length < 10) return fail("연락받을 휴대폰 번호를 적어주세요.", phone);
+        if (!data.meet) return fail("희망 약속 장소와 시간을 적어주세요.", document.getElementById("meet"));
+
+        lastSummary = [
+          "[밥 한끼의 주말 신청]",
+          "활동 아이디: " + data.foodId,
+          "이름: " + data.name,
+          "나이: " + data.age,
+          "성별: " + data.gender,
+          "휴대폰: " + data.phone,
+          "희망 약속: " + data.meet
+        ].join("\n");
+        summary.textContent = lastSummary;
+        copyBtn.textContent = "신청 내용 복사하기";
+
+        if (SHEET_ENDPOINT) {
+          doneTitle.textContent = "신청을 보내는 중이에요";
+          doneText.textContent = "잠시만 기다려주세요.";
+          done.classList.add("show");
+          var body = new FormData();
+          // 시트 연결 코드가 읽는 이름(activityId 등)에 맞춰 보냅니다.
+          body.append("activityId", data.foodId);
+          body.append("name", data.name);
+          body.append("phone", data.phone);
+          body.append("age", data.age);
+          body.append("gender", data.gender);
+          body.append("meet", data.meet);
+          fetch(SHEET_ENDPOINT, { method: "POST", body: body, mode: "no-cors" })
+            .then(function () {
+              doneTitle.textContent = "신청이 접수됐어요";
+              doneText.textContent = "'" + data.foodId + "' 님, 주말에 만나요. 매칭되면 연락드릴게요.";
+            })
+            .catch(function () {
+              doneTitle.textContent = "전송에 실패했어요";
+              doneText.textContent = "아래 신청 내용을 복사해서 보관해주세요.";
+            });
+        } else {
+          doneTitle.textContent = "신청 내용이 준비됐어요";
+          doneText.textContent = "아직 접수 연결 전이라 신청이 전송되지는 않았어요. 아래 내용을 복사해 보관해주세요.";
+          done.classList.add("show");
+        }
+        done.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+
+      copyBtn.addEventListener("click", function () {
+        function ok() { copyBtn.textContent = "복사됐어요"; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lastSummary).then(ok, function () { fallback(); });
+        } else fallback();
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = lastSummary;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); ok(); } catch (err) {}
+          document.body.removeChild(ta);
+        }
+      });
+    </script>
+  </body>
+</html>
